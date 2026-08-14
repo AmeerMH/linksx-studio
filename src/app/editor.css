@@ -1,0 +1,308 @@
+/* ============================================================
+   Editor interaction styles — additions for the *functional*
+   builder (live CSS controls, drag-drop, layer delete). Kept out
+   of the ported design CSS (builder.css) on purpose.
+   ============================================================ */
+
+/* native colour swatch, styled to match .bx-color .sw */
+.bx-color__pick {
+  width: 18px; height: 18px; padding: 0; border: 0; border-radius: 4px;
+  background: none; cursor: pointer; flex-shrink: 0;
+}
+.bx-color__pick::-webkit-color-swatch-wrapper { padding: 0; }
+.bx-color__pick::-webkit-color-swatch { border: 1px solid rgba(255,255,255,.15); border-radius: 4px; }
+.bx-color__pick::-moz-color-swatch { border: 1px solid rgba(255,255,255,.15); border-radius: 4px; }
+
+/* transparent range laid over the visual opacity slider */
+.bx-slider { position: relative; }
+.bx-slider__range {
+  position: absolute; inset: -7px 0; width: 100%; margin: 0; opacity: 0; cursor: pointer;
+}
+
+/* editable padding values inside the box-model widget */
+input.bx-box-edit {
+  border: 0; outline: 0; width: 30px; text-align: center;
+  font-family: var(--font-mono); font-size: 11px; color: var(--fg-2);
+  background: var(--ink-0); padding: 0; cursor: text;
+}
+input.bx-box-edit:focus { color: var(--fg-1); }
+
+/* text-content editor for text nodes */
+.bx-textarea {
+  width: 100%; background: var(--ink-0); border: 1px solid var(--ink-4);
+  border-radius: 6px; color: var(--fg-1); font-family: var(--font-sans);
+  font-size: 12px; line-height: 1.5; padding: 8px; outline: none;
+  resize: vertical; min-height: 60px;
+}
+.bx-textarea:focus { border-color: var(--accent-violet); }
+
+/* palette chips shouldn't select text while dragging */
+.bx-chip { user-select: none; }
+
+/* delete affordance on a layer row */
+.bx-layer__del {
+  margin-left: 6px; color: var(--fg-4); display: none; flex-shrink: 0;
+  background: none; border: 0; padding: 2px; cursor: pointer; border-radius: 4px;
+}
+.bx-layer__del svg { width: 13px; height: 13px; display: block; }
+.bx-layer:hover .bx-layer__del, .bx-layer.sel .bx-layer__del { display: inline-flex; }
+.bx-layer__del:hover { color: var(--danger); background: var(--ink-3); }
+
+/* empty-container + canvas drop hint */
+.bx-empty-hint {
+  font-family: var(--font-mono); font-size: 11px; color: #9A9AA8;
+  border: 1.5px dashed #C4C4CE; border-radius: 8px; padding: 18px;
+  text-align: center; pointer-events: none;
+}
+.bx-canvas-page.is-droptarget { outline: 2px dashed var(--accent-violet); outline-offset: -2px; }
+
+/* ---------- drag-to-reorder on the canvas (native HTML5 DnD) ---------- */
+.bx-node { cursor: grab; }
+/* the node being dragged — dim it. `filter` (no node sets it inline) beats the
+   inline `opacity` most nodes carry, so .is-dragging actually shows. */
+.bx-node.is-dragging { filter: opacity(0.4) grayscale(0.25); cursor: grabbing; }
+/* hovering the middle of a container → it will receive the drop as a child */
+.bx-node.is-dropinside { outline: 2px dashed var(--accent-violet) !important; outline-offset: -2px; }
+/* the insertion line between siblings (before/after the hovered node) */
+.bx-drop-line {
+  position: absolute; left: 0; right: 0; height: 3px; z-index: 6; pointer-events: none;
+  background: var(--accent-violet); border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 0 8px var(--accent-violet);
+}
+.bx-drop-line.before { top: -2px; }
+.bx-drop-line.after { bottom: -2px; }
+.bx-drop-line::before {
+  content: ""; position: absolute; top: 50%; left: -3px; transform: translateY(-50%);
+  width: 9px; height: 9px; border-radius: 50%; background: var(--accent-violet);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+/* ============================================================
+   Metadata-driven CSS controls (cssControls.js): length+unit,
+   validated value/color fields, and the "All CSS properties" panel.
+   ============================================================ */
+.bx-len, .bx-val {
+  flex: 1; display: flex; align-items: center; min-width: 0;
+  background: var(--ink-0); border: 1px solid var(--ink-4); border-radius: 6px;
+}
+.bx-len:focus-within, .bx-val:focus-within { border-color: var(--accent-violet); }
+.bx-len.is-invalid, .bx-val.is-invalid { border-color: var(--danger); }
+.bx-len__num, .bx-val input, .bx-colorf__text {
+  width: 100%; min-width: 0; background: transparent; border: 0; color: var(--fg-1);
+  font-family: var(--font-mono); font-size: 12px; padding: 6px 8px; outline: none;
+}
+.bx-len__unit {
+  flex-shrink: 0; max-width: 70px; background: transparent; border: 0;
+  border-left: 1px solid var(--ink-4); color: var(--fg-3);
+  font-family: var(--font-mono); font-size: 10.5px; padding: 6px 4px; outline: none; cursor: pointer;
+}
+.bx-val__dot { flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; margin: 0 8px; background: var(--success); }
+.bx-val.is-invalid .bx-val__dot { background: var(--danger); }
+.bx-colorf__pick {
+  width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer;
+  flex-shrink: 0; margin-left: 4px;
+}
+.bx-colorf__pick::-webkit-color-swatch-wrapper { padding: 0; }
+.bx-colorf__pick::-webkit-color-swatch { border: 1px solid rgba(255,255,255,.15); border-radius: 4px; }
+.bx-colorf__pick::-moz-color-swatch { border: 1px solid rgba(255,255,255,.15); border-radius: 4px; }
+
+/* one applied-property row in the All-CSS panel */
+.bx-prop { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 8px; }
+.bx-prop__name {
+  font-family: var(--font-mono); font-size: 11px; color: var(--fg-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bx-prop__ctrl { display: flex; min-width: 0; }
+.bx-prop__rm {
+  background: none; border: 0; color: var(--fg-4); cursor: pointer;
+  font-size: 16px; line-height: 1; padding: 1px 5px; border-radius: 4px;
+}
+.bx-prop__rm:hover { color: var(--danger); background: var(--ink-3); }
+
+.bx-allcss { display: flex; flex-direction: column; gap: 8px; }
+.bx-allcss__search {
+  width: 100%; box-sizing: border-box; background: var(--ink-0);
+  border: 1px solid var(--ink-4); border-radius: 6px; color: var(--fg-1);
+  font-family: var(--font-sans); font-size: 12px; padding: 7px 9px; outline: none;
+}
+.bx-allcss__search:focus { border-color: var(--accent-violet); }
+.bx-allcss__results {
+  display: flex; flex-direction: column; gap: 1px; max-height: 230px; overflow: auto;
+  border: 1px solid var(--ink-4); border-radius: 6px; padding: 4px;
+}
+.bx-allcss__add {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: none; border: 0; cursor: pointer; padding: 6px 8px; border-radius: 5px; text-align: left;
+}
+.bx-allcss__add:hover { background: var(--ink-3); }
+.bx-allcss__add .p { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx-allcss__add .g { font-size: 10px; color: var(--fg-4); white-space: nowrap; flex-shrink: 0; }
+.bx-allcss__group { display: flex; flex-direction: column; gap: 7px; }
+.bx-allcss__glabel {
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--fg-4); margin-top: 6px;
+}
+.bx-allcss__none { font-size: 11.5px; color: var(--fg-4); padding: 6px 2px; }
+
+/* composite-value editors (shadow/transform/gradient/transition/filter) span full width */
+.bx-prop--block { display: block; }
+.bx-prop--block .bx-prop__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.bx-prop--block .bx-prop__head .bx-prop__name { font-weight: 500; color: var(--fg-2); white-space: normal; }
+.bx-prop--block .bx-field { grid-template-columns: 52px 1fr; gap: 8px; }
+.bx-prop--block .bx-seg-mini { flex: 0 0 auto; }
+
+/* ============================================================
+   Top-chrome controls — make the dead toolbar live:
+   zoom −/+ , Preview toggle, Share feedback. (builder.css styles
+   the static shells; these add the interactive behaviour.)
+   ============================================================ */
+
+/* zoom −/ % /+ : icons → real buttons inside the .bx-zoom shell */
+.bx-zoom { gap: 4px; padding: 3px 6px; }
+.bx-zoom__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; padding: 0; border: 0; border-radius: 5px;
+  background: transparent; color: var(--fg-2); cursor: pointer;
+}
+.bx-zoom__btn:hover { background: var(--ink-4); color: var(--fg-1); }
+.bx-zoom__btn:disabled { opacity: 0.35; cursor: default; background: transparent; }
+.bx-zoom__pct {
+  min-width: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-mono); font-size: 12px; color: var(--fg-2); text-align: center;
+}
+.bx-zoom__pct:hover { color: var(--fg-1); }
+
+/* a toggled chrome button (Preview while active) */
+.bx-btn.is-active { background: var(--ink-3); color: var(--fg-1); border-color: var(--accent-violet); }
+
+/* undo / redo group in the right chrome (reuses .bx-zoom__btn shells) */
+.bx-undo { display: inline-flex; align-items: center; gap: 2px; }
+
+/* ---- editable page title + draft/live status pill in the breadcrumb ---- */
+.bx-crumb { gap: 7px; }
+.bx-title-input {
+  min-width: 80px; max-width: 260px; width: auto;
+  background: transparent; border: 1px solid transparent; border-radius: 6px;
+  color: var(--fg-1); font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+  padding: 3px 7px; outline: none; cursor: text;
+  field-sizing: content; /* grow/shrink to the title text (Chromium) */
+}
+.bx-title-input:hover { background: var(--ink-3); }
+.bx-title-input:focus { background: var(--ink-0); border-color: var(--accent-violet); cursor: text; }
+.bx-title-input::placeholder { color: var(--fg-4); font-weight: 500; }
+.bx-statuspill {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--warning); background: color-mix(in srgb, var(--warning) 16%, transparent);
+  padding: 3px 8px; border-radius: 20px;
+}
+.bx-statuspill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.bx-statuspill.is-live { color: var(--success); background: color-mix(in srgb, var(--success) 16%, transparent); }
+
+/* ---------- multi-select chrome ---------- */
+/* secondary selections (everything except the primary) get a thinner, softer ring;
+   the primary keeps the solid 2px outline + label from builder.css (.is-selected) */
+.bx-node.is-selected-2 {
+  outline: 1.5px solid color-mix(in srgb, var(--accent-violet) 55%, transparent);
+  outline-offset: -1px; z-index: 1;
+}
+/* a layer row that is the primary among a multi-selection — brighten its rail */
+.bx-layer.sel.sel-primary::before { box-shadow: 0 0 6px var(--accent-violet); }
+
+/* ---------- pointer drag engine (dragEngine.js) ---------- */
+/* draggable nodes opt out of touch scrolling so a touch-drag isn't stolen by the page */
+.bx-node { touch-action: none; }
+/* while a drag is active: grabbing cursor + no text selection, and the dragged subtree
+   is click-through so elementFromPoint resolves the drop target behind it */
+body.bx-dragging, body.bx-dragging * { cursor: grabbing !important; }
+body.bx-dragging { user-select: none; }
+body.bx-dragging .bx-node.is-dragging { pointer-events: none; }
+/* the floating ghost that follows the cursor (positioned imperatively via transform) */
+.bx-drag-ghost {
+  position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 8px; max-width: 240px;
+  padding: 7px 12px; border-radius: 8px;
+  background: var(--accent-violet); color: #fff;
+  font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  will-change: transform;
+}
+.bx-drag-ghost__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bx-drag-ghost__count {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: rgba(255, 255, 255, 0.95); color: var(--accent-violet);
+  font-size: 11px; font-weight: 700;
+}
+
+/* ---- Preview mode: present the page without the editing chrome ---- */
+/* collapse the side rails so the canvas reads as the real page */
+.bx-editor--preview .bx-body { grid-template-columns: 1fr; }
+.bx-editor--preview .bx-left,
+.bx-editor--preview .bx-right { display: none; }
+/* strip selection chrome + freeze interaction on the canvas */
+.bx-canvas-page.is-preview .bx-node { outline: none !important; pointer-events: none; }
+.bx-canvas-page.is-preview .bx-node::after,
+.bx-canvas-page.is-preview .bx-handle,
+.bx-canvas-page.is-preview .bx-empty-hint { display: none; }
+
+/* ============================================================
+   Phase 3 — quick-add palette, inspector actions, motion polish
+   ============================================================ */
+
+/* ---- inspector header quick actions (duplicate / wrap / delete) ---- */
+.bx-insp__actions { display: flex; gap: 6px; margin-top: 10px; }
+.bx-insp__actions button {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 6px 4px; border: 1px solid var(--ink-4); border-radius: 6px;
+  background: var(--ink-1); color: var(--fg-2); cursor: pointer;
+  font-family: var(--font-sans); font-size: 11px; font-weight: 500;
+}
+.bx-insp__actions button:hover { background: var(--ink-3); color: var(--fg-1); border-color: var(--ink-5); }
+.bx-insp__actions button:last-child:hover { color: var(--danger); border-color: var(--danger); }
+.bx-insp__actions svg { width: 13px; height: 13px; }
+
+/* ---- quick-add command palette (⌘K / "/") ---- */
+.bx-qa__scrim {
+  position: fixed; inset: 0; z-index: 9998; display: flex; justify-content: center;
+  align-items: flex-start; padding-top: 14vh;
+  background: rgba(10, 10, 15, 0.5); backdrop-filter: blur(2px);
+  animation: bx-qa-fade 0.12s ease;
+}
+.bx-qa {
+  width: min(540px, 92vw); max-height: 64vh; display: flex; flex-direction: column;
+  background: var(--ink-2); border: 1px solid var(--ink-5); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  animation: bx-qa-pop 0.14s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.bx-qa__inputrow { display: flex; align-items: center; gap: 10px; padding: 13px 15px; border-bottom: 1px solid var(--ink-4); }
+.bx-qa__input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--fg-1); font-family: var(--font-sans); font-size: 15px; }
+.bx-qa__input::placeholder { color: var(--fg-4); }
+.bx-qa__sel { flex-shrink: 0; font-family: var(--font-mono); font-size: 10.5px; color: var(--accent-violet); background: color-mix(in srgb, var(--accent-violet) 14%, transparent); padding: 3px 8px; border-radius: 20px; }
+.bx-qa__list { overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 1px; }
+.bx-qa__item {
+  display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+  padding: 9px 11px; border: 0; border-radius: 8px; background: none; color: var(--fg-2); cursor: pointer;
+}
+.bx-qa__item.active { background: var(--ink-3); color: var(--fg-1); }
+.bx-qa__item.active .bx-qa__icon { color: var(--accent-violet); }
+.bx-qa__icon { display: inline-flex; flex-shrink: 0; color: var(--fg-3); }
+.bx-qa__icon svg { width: 17px; height: 17px; }
+.bx-qa__name { flex: 1; font-family: var(--font-sans); font-size: 13px; }
+.bx-qa__item.is-cmd .bx-qa__name { color: var(--fg-3); }
+.bx-qa__item.is-cmd.active .bx-qa__name { color: var(--fg-1); }
+.bx-qa__tag { flex-shrink: 0; font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-4); }
+.bx-qa__empty { padding: 18px 12px; text-align: center; color: var(--fg-4); font-size: 12.5px; }
+.bx-qa__foot { display: flex; gap: 16px; padding: 9px 15px; border-top: 1px solid var(--ink-4); }
+.bx-qa__foot span { font-family: var(--font-sans); font-size: 10.5px; color: var(--fg-4); }
+.bx-qa__foot b { font-family: var(--font-mono); color: var(--fg-3); font-weight: 600; }
+
+/* ---- motion polish: a pulsing insertion line + reduced-motion opt-out ---- */
+.bx-drop-line { animation: bx-droppulse 1.1s ease-in-out infinite; }
+@keyframes bx-qa-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bx-qa-pop { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes bx-droppulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) {
+  .bx-qa__scrim, .bx-qa, .bx-drop-line { animation: none !important; }
+  .bx-node, .bx-layer, .bx-qa__item { transition: none !important; }
+}

@@ -1,0 +1,51 @@
+/* ============================================================
+   Themes — light/dark mode + accent palettes.
+   Classes are applied to <html> by the no-flash script in layout.js
+   and toggled by ThemeSwitcher. Default (no class) = dark + violet.
+   ============================================================ */
+
+html { scroll-behavior: smooth; }
+
+/* anchored sections clear the sticky nav */
+[id] { scroll-margin-top: 90px; }
+
+/* links styled as buttons must not get the global underline */
+a.bx-btn, a.bx-mkt__btn-lg, a.bx-login__sso { text-decoration: none; }
+
+/* ---------- accent palettes (override the brand gradient) ---------- */
+:root.accent-violet {
+  --accent-violet: #8B5CF6; --accent-magenta: #EC4899;
+  --gradient-brand: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(139,92,246,0.18) 0%, rgba(236,72,153,0.18) 100%);
+}
+:root.accent-ocean {
+  --accent-violet: #3B82F6; --accent-magenta: #06B6D4;
+  --gradient-brand: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(59,130,246,0.18) 0%, rgba(6,182,212,0.18) 100%);
+}
+:root.accent-emerald {
+  --accent-violet: #10B981; --accent-magenta: #14B8A6;
+  --gradient-brand: linear-gradient(135deg, #10B981 0%, #14B8A6 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(16,185,129,0.18) 0%, rgba(20,184,166,0.18) 100%);
+}
+:root.accent-sunset {
+  --accent-violet: #F59E0B; --accent-magenta: #EF4444;
+  --gradient-brand: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(245,158,11,0.18) 0%, rgba(239,68,68,0.18) 100%);
+}
+
+/* ---------- light-mode fixes for marketing surfaces that hardcoded dark ---------- */
+.theme-light .bx-mkt__nav { background: rgba(255,255,255,0.72); }
+
+/* ============================================================
+   Theme switcher control
+   ============================================================ */
+.bx-theme { display: flex; align-items: center; gap: 10px; }
+.bx-theme__mode button svg { width: 15px; height: 15px; }
+.bx-theme__accents { display: flex; gap: 6px; }
+.bx-theme__swatch {
+  width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink-4);
+  cursor: pointer; padding: 0; transition: transform .12s var(--ease-out);
+}
+.bx-theme__swatch:hover { transform: scale(1.12); }
+.bx-theme__swatch.active { border-color: var(--fg-1); box-shadow: 0 0 0 2px var(--ink-0), 0 0 0 3px var(--fg-1); }

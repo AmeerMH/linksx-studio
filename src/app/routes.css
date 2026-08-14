@@ -1,0 +1,271 @@
+/* ============================================================
+   Route-level layout helpers
+   The design's screens were authored inside fixed-size artboards
+   (.bx-screen is height:100%). These wrappers map each screen onto
+   a real Next.js route: app screens fill the viewport; marketing +
+   published pages flow to natural height and let the document scroll.
+   ============================================================ */
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ink-0);
+}
+
+/* full-viewport app surfaces: editor, login, dashboard */
+.bx-route {
+  height: 100vh;
+}
+
+/* tall, scrolling surfaces: marketing landing + published page */
+.bx-route--scroll {
+  min-height: 100vh;
+}
+.bx-route--scroll .bx-screen {
+  height: auto;
+  overflow: visible;
+}
+.bx-route--scroll .bx-mkt,
+.bx-route--scroll .bx-pub {
+  height: auto;
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------
+   Dashboard: cards/buttons that are real links (Next <Link>)
+   shouldn't pick up the browser's underline/link color.
+   ------------------------------------------------------------ */
+a.bx-pagecard,
+a.bx-btn,
+a.bx-side__item {
+  text-decoration: none;
+}
+a.bx-pagecard {
+  color: inherit;
+}
+
+/* dashboard empty / error state (no pages yet, or DB unreachable) */
+.bx-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 64px 24px;
+  border: 1px dashed var(--ink-5);
+  border-radius: 16px;
+  background: var(--ink-1);
+}
+.bx-empty__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--gradient-brand-soft);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-violet);
+}
+.bx-empty__icon svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.5;
+}
+.bx-empty__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg-1);
+}
+.bx-empty__sub {
+  color: var(--fg-3);
+  font-size: 13px;
+  max-width: 380px;
+  margin: 0;
+  line-height: 1.6;
+}
+.bx-empty__sub code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-2);
+}
+.bx-empty .bx-btn {
+  margin-top: 4px;
+}
+.bx-empty--error .bx-empty__icon {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: var(--warning);
+}
+
+/* ------------------------------------------------------------
+   Dashboard page card: a stretched "edit" link with hover-revealed
+   actions (view live · delete) layered on top of the thumbnail.
+   ------------------------------------------------------------ */
+.bx-pagecard {
+  position: relative;
+}
+a.bx-pagecard__open {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.bx-pagecard__actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease-out);
+}
+.bx-pagecard:hover .bx-pagecard__actions,
+.bx-pagecard:focus-within .bx-pagecard__actions {
+  opacity: 1;
+}
+.bx-pagecard__act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: rgba(10, 10, 15, 0.62);
+  border: 1px solid var(--ink-5);
+  color: var(--fg-2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-decoration: none;
+}
+.bx-pagecard__act:hover {
+  background: var(--ink-3);
+  color: var(--fg-1);
+}
+.bx-pagecard__act:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.bx-pagecard__act--danger:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.bx-pagecard__act svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ------------------------------------------------------------
+   Analytics: per-page view bars
+   ------------------------------------------------------------ */
+.bx-analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bx-arow {
+  border: 1px solid var(--ink-4);
+  border-radius: 12px;
+  background: var(--ink-1);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.bx-arow__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+a.bx-arow__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-1);
+  text-decoration: none;
+}
+a.bx-arow__name:hover {
+  color: var(--accent-violet);
+}
+a.bx-arow__link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+  text-decoration: none;
+}
+a.bx-arow__link:hover {
+  color: var(--fg-1);
+}
+.bx-arow__views {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.bx-arow__views b {
+  color: var(--fg-1);
+  font-weight: 600;
+  font-size: 14px;
+}
+.bx-arow__track {
+  height: 8px;
+  border-radius: 6px;
+  background: var(--ink-3);
+  overflow: hidden;
+}
+.bx-arow__bar {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--gradient-brand);
+  transition: width 0.3s var(--ease-out);
+}
+
+/* ------------------------------------------------------------
+   Settings / Domains: account + workspace cards
+   ------------------------------------------------------------ */
+.bx-set {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.bx-set__card {
+  border: 1px solid var(--ink-4);
+  border-radius: 14px;
+  background: var(--ink-1);
+  padding: 22px 24px;
+}
+.bx-set__h {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: var(--fg-1);
+}
+.bx-set__kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ink-4);
+  font-size: 13px;
+}
+.bx-set__kv:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+.bx-set__kv span {
+  color: var(--fg-3);
+}
+.bx-set__kv b {
+  color: var(--fg-1);
+  font-weight: 600;
+}

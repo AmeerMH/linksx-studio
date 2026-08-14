@@ -1,0 +1,291 @@
+/* ============================================================
+   linksx — Design Tokens
+   Geometric sans + mono · monochrome-first · gradient accent
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- Color: Neutrals (near-black core) ---------- */
+  --ink-0:   #0A0A0F;  /* page bg — almost-black, a touch of violet */
+  --ink-1:   #0F0F15;  /* card bg */
+  --ink-2:   #16161F;  /* raised surface */
+  --ink-3:   #1F1F2B;  /* hovered surface */
+  --ink-4:   #2A2A38;  /* borders, dividers */
+  --ink-5:   #3B3B4D;  /* subtle borders */
+
+  --fg-1:    #FFFFFF;  /* primary text */
+  --fg-2:    #C7C7D1;  /* secondary text */
+  --fg-3:    #8A8A99;  /* tertiary / captions */
+  --fg-4:    #5B5B6B;  /* disabled, faint */
+
+  /* ---------- Color: Signature gradient ---------- */
+  --accent-violet:  #8B5CF6;
+  --accent-magenta: #EC4899;
+  --accent-cyan:    #22D3EE;   /* rare — for data viz only */
+  --gradient-brand: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(139,92,246,0.18) 0%, rgba(236,72,153,0.18) 100%);
+
+  /* ---------- Color: Semantic (used sparingly) ---------- */
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger:  #EF4444;
+  --info:    #22D3EE;
+
+  /* ---------- Color: Diagram palette (technical blueprint) ---------- */
+  /* Restrained; most boxes use --fg-1 on --ink-1 with thin borders */
+  --dgm-stroke:       #E6E6EF;    /* primary line color on dark */
+  --dgm-stroke-soft:  #5B5B6B;    /* secondary / dotted */
+  --dgm-fill:         transparent;
+  --dgm-fill-service: #16161F;
+  --dgm-fill-db:      #1A1620;    /* slight violet tint */
+  --dgm-fill-client:  #131B1D;    /* slight cyan tint */
+  --dgm-accent:       var(--accent-violet);
+  --dgm-accent-alt:   var(--accent-magenta);
+  --dgm-label-bg:     var(--ink-0);
+
+  /* ---------- Typography: Families ---------- */
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:    'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---------- Typography: Scale (modular, 1.200 ratio) ---------- */
+  --fs-xs:   11px;
+  --fs-sm:   13px;
+  --fs-base: 15px;
+  --fs-md:   17px;
+  --fs-lg:   20px;
+  --fs-xl:   24px;
+  --fs-2xl:  32px;
+  --fs-3xl:  44px;
+  --fs-4xl:  60px;
+  --fs-5xl:  80px;
+  --fs-6xl:  112px;
+
+  --lh-tight:  1.05;
+  --lh-snug:   1.2;
+  --lh-normal: 1.45;
+  --lh-loose:  1.6;
+
+  --tracking-tight:  -0.02em;
+  --tracking-normal: -0.005em;
+  --tracking-wide:   0.06em;   /* caps / eyebrow */
+  --tracking-mono:   0em;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  20px;
+  --s-6:  24px;
+  --s-8:  32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  /* ---------- Radii ---------- */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-2xl: 24px;
+  --r-full: 999px;
+
+  /* ---------- Borders ---------- */
+  --bw-hair: 1px;
+  --bw-med:  1.5px;
+  --bw-bold: 2px;
+  --border-subtle: 1px solid var(--ink-4);
+  --border-default: 1px solid var(--ink-5);
+  --border-strong: 1px solid var(--fg-4);
+
+  /* ---------- Shadows (minimal — we rely on borders mostly) ---------- */
+  --shadow-sm:   0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.35);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.45);
+  --shadow-glow: 0 0 0 1px rgba(139,92,246,0.35), 0 8px 32px rgba(139,92,246,0.25);
+
+  /* ---------- Motion ---------- */
+  --ease-out:    cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:    120ms;
+  --dur-base:    200ms;
+  --dur-slow:    360ms;
+
+  /* ---------- Layout ---------- */
+  --container-sm: 640px;
+  --container-md: 960px;
+  --container-lg: 1200px;
+  --container-xl: 1440px;
+}
+
+/* ============================================================
+   Semantic element defaults
+   ============================================================ */
+
+html, body {
+  background: var(--ink-0);
+  color: var(--fg-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  letter-spacing: var(--tracking-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1, .display {
+  font-family: var(--font-display);
+  font-size: var(--fs-4xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  margin: 0;
+}
+h2, .h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  margin: 0;
+}
+h3, .h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+  margin: 0;
+}
+h4, .h4 {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-normal);
+  font-weight: 500;
+  margin: 0;
+}
+h5, .h5 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-snug);
+  font-weight: 600;
+  margin: 0;
+}
+
+p, .body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-3);
+  font-weight: 500;
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--fg-3);
+  line-height: var(--lh-normal);
+}
+
+code, .code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: var(--tracking-mono);
+}
+
+code {
+  color: var(--fg-1);
+  background: var(--ink-2);
+  padding: 0.1em 0.4em;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--ink-4);
+}
+
+pre {
+  background: var(--ink-1);
+  border: 1px solid var(--ink-4);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  color: var(--fg-2);
+  overflow-x: auto;
+  line-height: var(--lh-normal);
+}
+
+a {
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-5);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+a:hover {
+  text-decoration-color: var(--accent-magenta);
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--ink-4);
+  margin: var(--s-8) 0;
+}
+
+::selection {
+  background: var(--accent-violet);
+  color: white;
+}
+
+/* Utility: gradient text — use sparingly, brand-only */
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Utility: monospace label with bracket */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--fg-3);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+.mono-label::before { content: "["; color: var(--fg-4); margin-right: 0.35em; }
+.mono-label::after  { content: "]"; color: var(--fg-4); margin-left: 0.35em; }
+
+/* Light mode token set (for light surfaces — used in diagrams, print) */
+.theme-light {
+  --ink-0: #FFFFFF;
+  --ink-1: #FAFAFB;
+  --ink-2: #F4F4F7;
+  --ink-3: #EBEBF0;
+  --ink-4: #DADAE0;
+  --ink-5: #C4C4CE;
+  --fg-1:  #0A0A0F;
+  --fg-2:  #3B3B4D;
+  --fg-3:  #6B6B7C;
+  --fg-4:  #9A9AA8;
+  --dgm-stroke: #0A0A0F;
+  --dgm-stroke-soft: #6B6B7C;
+  --dgm-fill-service: #FFFFFF;
+  --dgm-fill-db: #FAFAFB;
+  --dgm-fill-client: #FAFAFB;
+  --dgm-label-bg: #FFFFFF;
+  background: var(--ink-0);
+  color: var(--fg-1);
+}
